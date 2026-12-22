@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="BEAT CLASH — rhythm music battle game berbasis browser, dibangun dengan JavaScript, HTML5 Canvas, dan Web Audio API." />
+  <title>BEAT CLASH</title>
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="stage-frame">
+      <canvas id="game-canvas" width="1280" height="720"></canvas>
+
+      <!-- Pemilihan lagu & kesulitan (Batch 6) — juga jadi gerbang user-gesture untuk audio -->
+      <div id="song-select-overlay" class="overlay">
+        <div class="overlay-panel song-select-panel">
+          <h1 class="logo" style="font-size:40px;">BEAT CLASH</h1>
+
+          <div id="song-list-step">
+            <p class="hint">Pilih lagu</p>
+            <div id="song-list" class="menu-list"></div>
+          </div>
+
+          <div id="difficulty-step" class="hidden">
+            <p class="hint">Pilih kesulitan — <span id="selected-song-title"></span></p>
+            <div id="difficulty-list" class="menu-list"></div>
+            <button id="song-select-back" class="secondary-button">‹ GANTI LAGU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Debug panel, disembunyikan default -->
+      <div id="debug-panel" class="debug-panel hidden">
+        <div>SONG: <span id="dbg-song">-</span></div>
+        <div>DIFFICULTY: <span id="dbg-difficulty">-</span></div>
+        <div>SONG TIME: <span id="dbg-songtime">0.000</span></div>
+        <div>BPM: <span id="dbg-bpm">0</span></div>
+        <div>BEAT: <span id="dbg-beat">0.000</span></div>
+        <div>AUDIO STATE: <span id="dbg-audiostate">-</span></div>
+        <div>TARGET: <span id="dbg-target">-</span></div>
+        <div>INPUT: <span id="dbg-input">-</span></div>
+        <div>DIFF: <span id="dbg-diff">-</span></div>
+        <div>JUDGEMENT: <span id="dbg-judgement">-</span></div>
+        <div>HIT/MISS: <span id="dbg-hitmiss">0 / 0</span></div>
+        <div>FPS: <span id="dbg-fps">0</span></div>
+      </div>
+
+      <!-- Result screen (Task 30), disembunyikan sampai lagu selesai -->
+      <div id="result-overlay" class="overlay hidden">
+        <div class="overlay-panel result-panel">
+          <p class="hint" id="result-outcome">PLAYER VICTORY</p>
+          <div class="result-rank" id="result-rank">S</div>
+          <span id="result-new-best" class="new-best-badge hidden">REKOR BARU!</span>
+
+          <div class="result-grid">
+            <div class="result-item"><span>FINAL SCORE</span><strong id="result-score">0</strong></div>
+            <div class="result-item"><span>ACCURACY</span><strong id="result-accuracy">0%</strong></div>
+            <div class="result-item"><span>MAX COMBO</span><strong id="result-maxcombo">0</strong></div>
+          </div>
+
+          <div class="result-breakdown">
+            <div><span class="j-perfect">PERFECT</span><strong id="result-perfect">0</strong></div>
+            <div><span class="j-great">GREAT</span><strong id="result-great">0</strong></div>
+            <div><span class="j-good">GOOD</span><strong id="result-good">0</strong></div>
+            <div><span class="j-bad">BAD</span><strong id="result-bad">0</strong></div>
+            <div><span class="j-miss">MISS</span><strong id="result-miss">0</strong></div>
+          </div>
+
+          <p class="hint">Lihat rekormu di layar pilih lagu</p>
+          <button id="result-restart" class="primary-button">MAIN LAGI</button>
+          <button id="result-change-song" class="secondary-button">GANTI LAGU</button>
+        </div>
+      </div>
+
+      <!-- Pause menu (Task 36/37) -->
+      <div id="pause-overlay" class="overlay hidden">
+        <div class="overlay-panel">
+          <h2 class="logo" style="font-size:32px;">JEDA</h2>
+          <div class="menu-list">
+            <button id="pause-resume" class="primary-button">RESUME</button>
+            <button id="pause-restart" class="secondary-button">RESTART</button>
+            <button id="pause-change-song" class="secondary-button">GANTI LAGU</button>
+            <button id="pause-settings" class="secondary-button">SETTINGS</button>
+            <button id="pause-quit" class="secondary-button">QUIT</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Audio settings (Task 38) -->
+      <div id="settings-overlay" class="overlay hidden">
+        <div class="overlay-panel settings-panel">
+          <h2 class="logo" style="font-size:28px;">SETTINGS</h2>
+
+          <label class="settings-row">
+            <span>Music Volume</span>
+            <input type="range" id="settings-music-volume" min="0" max="100" value="80" />
+          </label>
+          <label class="settings-row">
+            <span>SFX Volume</span>
+            <input type="range" id="settings-sfx-volume" min="0" max="100" value="100" />
+          </label>
+          <label class="settings-row">
+            <span>Audio Offset (ms)</span>
+            <input type="range" id="settings-audio-offset" min="-150" max="150" value="0" />
+          </label>
+          <label class="settings-row">
+            <span>Input Offset (ms)</span>
+            <input type="range" id="settings-input-offset" min="-150" max="150" value="0" />
+          </label>
+          <label class="settings-row">
+            <span>Reduce Motion</span>
+            <input type="checkbox" id="settings-reduced-motion" />
+          </label>
+
+          <button id="settings-reset-progress" class="secondary-button">RESET PROGRESS</button>
+          <button id="settings-close" class="primary-button">TUTUP</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Batch 10 (accessibility): pengumuman untuk pembaca layar -- event penting
+       saja (pilih lagu, jeda, hasil akhir), BUKAN tiap judgement (terlalu cepat
+       untuk dibacakan real-time; genre rhythm game tetap butuh refleks visual). -->
+  <div id="sr-announcer" class="sr-only" role="status" aria-live="polite"></div>
+
+  <!-- Batch 10 (final build): fallback kalau browser tidak mendukung Web Audio API -->
+  <div id="unsupported-overlay" class="overlay hidden">
+    <div class="overlay-panel">
+      <h1 class="logo" style="font-size:32px;">BEAT CLASH</h1>
+      <p class="hint">
+        Browser ini tidak mendukung Web Audio API, jadi BEAT CLASH tidak bisa
+        berjalan. Coba buka dengan versi terbaru Chrome, Firefox, atau Edge.
+      </p>
+    </div>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

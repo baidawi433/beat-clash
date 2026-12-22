@@ -1,0 +1,363 @@
+/* ==========================================================
+   BEAT CLASH — Tema: Dark Music Stage
+   Palet:
+     --bg-void:      #0a0a12  (latar utama, hampir hitam)
+     --bg-panel:     #14121f  (panel/menu)
+     --accent-vox:   #ff2f7e  (magenta terang - aksen utama/rival)
+     --accent-pulse: #33f2c7  (cyan - aksen player/beat pulse)
+     --accent-gold:  #ffcf4d  (kombo/skor tinggi)
+     --text-main:    #f3f1fb
+   ========================================================== */
+
+:root {
+  --bg-void: #0a0a12;
+  --bg-panel: #14121f;
+  --accent-vox: #ff2f7e;
+  --accent-pulse: #33f2c7;
+  --accent-gold: #ffcf4d;
+  --text-main: #f3f1fb;
+  --text-dim: #8d89a8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--bg-void);
+  color: var(--text-main);
+  font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+  overflow: hidden;
+}
+
+#app {
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+#stage-frame {
+  position: relative;
+  width: min(100vw, 177.78vh);
+  height: min(100vh, 56.25vw);
+  aspect-ratio: 16 / 9;
+  background: #000;
+  box-shadow: 0 0 80px rgba(255, 47, 126, 0.15), 0 0 40px rgba(51, 242, 199, 0.08);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+#game-canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  background: radial-gradient(ellipse at center, #16131f 0%, #08070d 100%);
+}
+
+/* ---------- Overlay (start screen) ---------- */
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(8, 7, 13, 0.92);
+  backdrop-filter: blur(2px);
+  z-index: 10;
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-panel {
+  text-align: center;
+  padding: 48px 64px;
+}
+
+.logo {
+  margin: 0 0 8px 0;
+  font-size: clamp(32px, 6vw, 64px);
+  font-weight: 800;
+  letter-spacing: 6px;
+  background: linear-gradient(120deg, var(--accent-pulse), var(--accent-vox));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hint {
+  color: var(--text-dim);
+  margin: 0 0 24px 0;
+  font-size: 14px;
+}
+
+.primary-button {
+  padding: 14px 40px;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  color: var(--bg-void);
+  background: var(--accent-pulse);
+  border: none;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.primary-button:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(51, 242, 199, 0.35);
+}
+
+.primary-button:active {
+  transform: translateY(0);
+}
+
+/* ---------- Debug panel ---------- */
+
+.debug-panel {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 10px 14px;
+  background: rgba(0, 0, 0, 0.65);
+  border: 1px solid rgba(51, 242, 199, 0.3);
+  border-radius: 6px;
+  font-family: "Consolas", "Courier New", monospace;
+  font-size: 12px;
+  line-height: 1.6;
+  color: var(--accent-pulse);
+  z-index: 5;
+  pointer-events: none;
+}
+
+.debug-panel.hidden {
+  display: none;
+}
+
+/* ---------- Result screen ---------- */
+
+.result-panel {
+  min-width: 420px;
+}
+
+.result-rank {
+  font-size: 72px;
+  font-weight: 900;
+  color: var(--accent-gold);
+  text-shadow: 0 0 24px rgba(255, 207, 77, 0.5);
+  margin: 4px 0 20px 0;
+}
+
+.result-grid {
+  display: flex;
+  justify-content: center;
+  gap: 32px;
+  margin-bottom: 20px;
+}
+
+.result-grid .result-item {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.result-grid .result-item span {
+  font-size: 11px;
+  letter-spacing: 1px;
+  color: var(--text-dim);
+}
+
+.result-grid .result-item strong {
+  font-size: 22px;
+}
+
+.result-breakdown {
+  display: flex;
+  justify-content: center;
+  gap: 18px;
+  font-size: 13px;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.result-breakdown > div {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.j-perfect { color: #33f2c7; }
+.j-great   { color: #5da8ff; }
+.j-good    { color: #ffcf4d; }
+.j-bad     { color: #ff9f43; }
+.j-miss    { color: #ff2f7e; }
+
+/* ---------- Song select (Batch 6) ---------- */
+
+.song-select-panel {
+  min-width: 380px;
+}
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 16px 0;
+}
+
+.song-select-panel .primary-button,
+.song-select-panel .secondary-button {
+  width: 100%;
+}
+
+#difficulty-step.hidden,
+#song-list-step.hidden {
+  display: none;
+}
+
+.diff-easy   { background: #33f2c7 !important; }
+.diff-normal { background: #ffcf4d !important; }
+.diff-hard   { background: #ff2f7e !important; color: #fff !important; }
+
+/* ---------- Progression / locks (Batch 9) ---------- */
+
+.menu-item {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+}
+
+.menu-item-subtitle {
+  font-size: 11px;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.locked-button {
+  background: #23202f !important;
+  color: var(--text-dim) !important;
+  cursor: not-allowed;
+  box-shadow: none !important;
+}
+
+.locked-button:hover {
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+.new-best-badge {
+  display: inline-block;
+  margin-top: 6px;
+  padding: 4px 14px;
+  border-radius: 999px;
+  background: var(--accent-gold);
+  color: var(--bg-void);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+
+.new-best-badge.hidden {
+  display: none;
+}
+
+/* ---------- Accessibility (Batch 10) ---------- */
+
+/* Fokus keyboard yang jelas & konsisten dengan tema, bukan outline default browser. */
+button:focus-visible {
+  outline: 3px solid var(--accent-pulse);
+  outline-offset: 2px;
+}
+
+/* Elemen untuk pembaca layar saja -- info dibacakan tanpa tampil secara visual. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.settings-row {
+  cursor: pointer;
+}
+
+/* Hormati juga preferensi OS langsung di level CSS, selain toggle manual di Settings. */
+@media (prefers-reduced-motion: reduce) {
+  .primary-button,
+  .logo {
+    transition: none !important;
+  }
+}
+
+/* ---------- Pause menu & Settings ---------- */
+
+.menu-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.secondary-button {
+  padding: 12px 40px;
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 1.5px;
+  color: var(--text-main);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.15s ease;
+}
+
+.secondary-button:hover {
+  background: rgba(255, 255, 255, 0.12);
+  transform: translateY(-1px);
+}
+
+.settings-panel {
+  min-width: 360px;
+  text-align: left;
+}
+
+.settings-panel .logo {
+  text-align: center;
+}
+
+.settings-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 18px;
+  font-size: 13px;
+  color: var(--text-dim);
+}
+
+.settings-row input[type="range"] {
+  flex: 1;
+  max-width: 200px;
+  accent-color: var(--accent-pulse);
+}
+
+.settings-panel .primary-button {
+  display: block;
+  margin: 8px auto 0 auto;
+}

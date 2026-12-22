@@ -1,0 +1,12 @@
+{
+  "name": "beat-clash",
+  "version": "0.1.0",
+  "description": "BEAT CLASH - Rhythm Music Battle Game (native JS + Canvas + Web Audio API)",
+  "type": "module",
+  "scripts": {
+    "dev": "http-server . -p 8080 -c-1 -o"
+  },
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  }
+}

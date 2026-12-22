@@ -1,0 +1,96 @@
+{
+  "song": "second_pulse",
+  "bpm": 120,
+  "offset": 0,
+  "difficulty": "NORMAL",
+  "notes": [
+    {
+      "time": 2.0,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "time": 2.5,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "time": 3.0,
+      "lane": 2,
+      "type": "hold",
+      "duration": 1.0
+    },
+    {
+      "time": 4.5,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "time": 5.5,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "time": 6.0,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "time": 6.5,
+      "lane": 3,
+      "type": "hold",
+      "duration": 1.5
+    },
+    {
+      "time": 8.5,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "time": 9.0,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "time": 9.5,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "time": 10.0,
+      "lane": 0,
+      "type": "hold",
+      "duration": 2.0
+    },
+    {
+      "time": 12.5,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "time": 13.0,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "time": 14.0,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "time": 14.5,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "time": 15.0,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "time": 15.5,
+      "lane": 3,
+      "type": "tap"
+    }
+  ]
+}

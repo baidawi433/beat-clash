@@ -1,0 +1,88 @@
+{
+  "song": "second_pulse",
+  "bpm": 120,
+  "offset": 0,
+  "difficulty": "EASY",
+  "notes": [
+    {
+      "time": 2.0,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "time": 3.0,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "time": 4.0,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "time": 5.0,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "time": 6.0,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "time": 7.0,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "time": 8.0,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "time": 9.0,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "time": 10.0,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "time": 11.0,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "time": 12.0,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "time": 13.0,
+      "lane": 0,
+      "type": "tap"
+    },
+    {
+      "time": 14.0,
+      "lane": 3,
+      "type": "tap"
+    },
+    {
+      "time": 15.0,
+      "lane": 2,
+      "type": "tap"
+    },
+    {
+      "time": 16.0,
+      "lane": 1,
+      "type": "tap"
+    },
+    {
+      "time": 17.0,
+      "lane": 0,
+      "type": "tap"
+    }
+  ]
+}
